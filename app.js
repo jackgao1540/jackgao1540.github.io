@@ -2,6 +2,9 @@ import { MOONS } from './moons.js';
 import { createEntrance } from './intro.js';
 import { createEditorialPages } from './editorial-content.js';
 import { workHistoryBody, workHistoryDeck } from './work-history.js';
+import { createAnalytics } from './analytics.js';
+import { analyticsConfig } from './analytics-config.js';
+const analytics = createAnalytics(analyticsConfig);
 // Only content bodies have a page destination; other bodies remain name-only selections.
 const planets = [
  {id:'sun',name:'Sun',title:'About me',slug:'about-me',color:'#fcd882',symbol:'☉'},
@@ -207,6 +210,7 @@ function choosePlanet(id, writeRoute = true) {
   }
   announce(`${planet.name} selected.${planet.slug ? ' ' + planet.title + ' is available in its popup.' : ''}`);
   if (sceneUnavailable) showStaticDestination(planet);
+  analytics.navigate('planet/' + id);
 }
 
 function overview(writeRoute = true, preserveIntro = false) {
@@ -219,6 +223,7 @@ function overview(writeRoute = true, preserveIntro = false) {
   document.querySelectorAll('[data-planet]').forEach(button => button.setAttribute('aria-pressed', 'false'));
   if (!preserveIntro) scene?.overview();
   if (writeRoute && location.hash !== '#/') history.pushState(null, '', '#/');
+  analytics.navigate('');
 }
 
 function renderFrame(frame) {
@@ -235,6 +240,7 @@ function renderFrame(frame) {
 }
 
 function renderPage(path, page) {
+  analytics.navigate(path);
   hideMoonName();
   const planet = byId[page.planet];
   const next = contentsRoutes[(contentsRoutes.indexOf(path) + 1) % contentsRoutes.length];
