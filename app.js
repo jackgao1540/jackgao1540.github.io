@@ -214,6 +214,12 @@ function choosePlanet(id, writeRoute = true) {
 }
 
 function overview(writeRoute = true, preserveIntro = false) {
+  // The signature/sidebar call this directly without dispatching a hash route.
+  $('#atlas').hidden = false;
+  $('#page').hidden = true;
+  document.body.classList.remove('is-page');
+  scene?.setPaused(paused);
+  scene?.setSuspended?.(entrance.active());
   selected = null;
   hideMoonName();
   moonSummary.textContent = '';
