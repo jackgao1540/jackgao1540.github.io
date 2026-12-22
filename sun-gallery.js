@@ -4,7 +4,7 @@
 export const SUN_PHOTOS = Object.freeze([
   {
     "placeholder": true,
-    "alt": "Headshot of Jack Gao (photo coming soon).",
+    "alt": "Profile photo of Jack Gao (coming soon).",
     "width": 3,
     "height": 4,
     "span": 4
@@ -148,7 +148,7 @@ export const SUN_PHOTOS = Object.freeze([
 
 export function renderSunGallery() {
   return '<section class="sun-gallery" aria-label="Photo gallery">' + SUN_PHOTOS.map((photo, index) => {
-    if (photo.placeholder) return '<div class="sun-gallery__photo sun-gallery__photo--' + photo.span + ' sun-gallery__placeholder" role="img" aria-label="' + photo.alt + '"><span>Headshot</span></div>';
+    if (photo.placeholder) return '<div class="sun-gallery__photo sun-gallery__photo--' + photo.span + ' sun-gallery__placeholder" role="img" aria-label="' + photo.alt + '"><span>Profile</span></div>';
     const preferred = photo.variants.find(v => v.width === 960) || photo.variants.at(-1);
     const desktopWidth = photo.span === 12 ? 980 : (1004 * photo.span / 12 - 24);
     const sizes = photo.span === 12
